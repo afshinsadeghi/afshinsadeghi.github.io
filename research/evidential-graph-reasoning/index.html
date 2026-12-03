@@ -165,7 +165,7 @@
     <div class="standfirst">
       <p class="lab">In easy words</p>
       <p>A fact checker built on an LLM is a black box: you hand it the evidence, it hands back &ldquo;true&rdquo; or &ldquo;false&rdquo;, and you cannot see how any single fact counted. We replace that step with arithmetic. Each retrieved fact becomes a small piece of evidence <b>for</b> or <b>against</b> the claim on a graph, the pieces are combined with a <b>graph belief function based on Dempster&ndash;Shafer theory</b>, and when ignorance ends up with the largest share, the symbolic layer says &ldquo;not enough information&rdquo; and the full system asks the plain LLM instead of guessing.</p>
-      <p>On the claim-focused Answer benchmark, where the evidence is a short passage written for the claim, the reported accuracy is higher than GPT-4.1 on its own, retrieval (RAG) and GraphRAG. On noisy or misleading evidence the outcome depends on the model: with Gemma the accuracy still improves on every benchmark, while with GPT-4.1 and Llama there is little or no advantage, and by some metrics it is worse, clearly so for Llama on Gold. Two label-free statistics of the retrieved evidence show in advance whether it carries any direction at all, though not whether that direction is right.</p>
+      <p>On the claim-focused Answer benchmark, where the evidence is a short passage written for the claim, the reported accuracy is higher than GPT-4.1 on its own, retrieval (RAG) and GraphRAG. On noisy or misleading evidence the outcome depends on the model: with Gemma the accuracy is numerically higher on every benchmark (significantly on Answer and PubHealth), while with GPT-4.1 and Llama there is little or no advantage, and by some metrics it is worse, clearly so for Llama on Gold. Two label-free statistics of the retrieved evidence show in advance whether it carries any direction at all, though not whether that direction is right.</p>
     </div>
   </div>
 </header>
@@ -201,7 +201,7 @@
           <text x="12" y="146" font-size="9.5" fill="var(--hl-slate)">for</text>
           <text x="130" y="146" font-size="9.5" text-anchor="middle" fill="var(--hl-slate)">undecided</text>
           <text x="248" y="146" font-size="9.5" text-anchor="end" fill="var(--hl-slate)">against</text>
-          <text class="eg-v1" x="130" y="163" font-size="11.5" font-weight="600" text-anchor="middle" fill="var(--hl-ink)">Verdict: SUPPORTED &middot; belief 0.78</text>
+          <text class="eg-v1" x="130" y="163" font-size="11.5" font-weight="600" text-anchor="middle" fill="var(--hl-ink)">Verdict: CONFIRMED &middot; belief 0.74</text>
           <text class="eg-v2" x="130" y="163" font-size="11.5" font-weight="600" text-anchor="middle" fill="var(--hl-red)">Not enough information &rarr; ask the plain LLM</text>
         </svg>
       </div>
@@ -227,7 +227,7 @@
           <text class="eg-tag" x="92" y="158" font-size="11" font-weight="600" fill="var(--hl-red)">+3.6 points over GPT-4.1 alone</text>
         </svg>
       </div>
-      <div class="cap"><b>Ahead of GPT-4.1, RAG and GraphRAG on Answer</b><span>In the reported Answer comparison the fusion has the highest accuracy and macro-F1 of the four methods ; the +3.6-point accuracy gain over GPT-4.1 alone is statistically significant (paired bootstrap, 95% CI).</span></div>
+      <div class="cap"><b>Ahead of GPT-4.1, RAG and GraphRAG on Answer</b><span>In the reported Answer comparison the fusion has the highest accuracy and macro-F1 of the four methods; the +3.6-point accuracy gain over GPT-4.1 alone is statistically significant (paired bootstrap, 95% CI).</span></div>
     </a>
 
     <a class="tile" href="#boundary">
@@ -262,7 +262,7 @@
           </g>
         </svg>
       </div>
-      <div class="cap"><b>Noisy evidence, little or no gain</b><span>With GPT-4.1 the gain over the plain model falls to nothing as more retrieved facts say nothing either way; Gemma keeps a small gain even there. That share can be measured before any labels are known.</span></div>
+      <div class="cap"><b>Noisy evidence, little or no gain</b><span>With GPT-4.1 the gain over the plain model falls to nothing as more retrieved facts say nothing either way; on Docs this holds for all three models. That share can be measured before any labels are known.</span></div>
     </a>
 
   </div>
@@ -307,7 +307,7 @@
     <div class="lab">TL;DR</div>
     <p>Retrieval-augmented fact checking usually hands the retrieved evidence to an LLM and takes whatever verdict comes back. How each fact influenced the verdict is not represented, and a verdict is returned even when the evidence is weak or conflicting.</p>
     <p>We turn the evidence into a <b>knowledge graph of triples</b>, give each triple a graded <b>support or refutation</b> mass, combine the masses with an <b>explicit Dempster–Shafer calculation</b>, and <b>abstain</b> (defer to the no-retrieval LLM) when the combined mass supports neither verdict.</p>
-    <p>The result is selective, and the paper says so. With GPT-4.1, the full system has higher accuracy than raw-text RAG and adapted GraphRAG on all four benchmarks, and higher accuracy than the no-retrieval LLM on three. That advantage depends on the retrieved triples carrying <b>directional signal</b>: when they are mostly neutral, or point the wrong way, it disappears.</p>
+    <p>The result is selective, and the paper says so. With GPT-4.1, the full system has higher accuracy than raw-text RAG and adapted GraphRAG on all four benchmarks, and higher accuracy than the no-retrieval LLM on three (significantly only on Answer). That advantage depends on the retrieved triples carrying <b>directional signal</b>: when they are mostly neutral, or point the wrong way, it disappears.</p>
   </div>
 
   <p class="toc">
@@ -348,14 +348,14 @@
 
   <!-- ============ 2 ============ -->
   <h2 id="pipeline"><span class="num">2</span>The pipeline, step by step</h2>
-  <p>The pipeline, laid out as in the paper's figure: documents and the user's claim are turned into a knowledge graph, the claim-related triples are retrieved and minimised to Steiner trees, each surviving triple is scored for direction and directness (E) and strength (W), the scores become belief masses at triple and subgraph level, and the graph belief function returns true, false or &ldquo;not enough information&rdquo;.</p>
+  <p>The pipeline, laid out as in Figure 3 of the paper: documents and the user's claim are turned into a knowledge graph, the claim-related triples are retrieved and minimised to Steiner trees, each surviving triple is scored for direction and directness (E) and strength (W), the scores become belief masses at triple and subgraph level, and the graph belief function returns true, false or &ldquo;not enough information&rdquo;.</p>
 
   <div class="widget pipe" id="pipe">
     <div class="wtitle">Animated &middot; the pipeline of the paper</div>
     <p class="wq">Each stage lights up in turn and shows what happens inside it</p>
     <svg viewBox="0 0 760 375" role="img" aria-label="Animated version of the paper's pipeline figure: input documents and claim, graph extraction, reasoning over related triples in the evidence knowledge graph, extended triples, all-Steiner-trees graph minimising, refined related subgraphs, claim-related scoring of W and E, evidence context with triple-level and subgraph-level scores, the graph belief function, and the judgment True, False or NEI. Each box animates when its stage is active." id="pipeSvg"></svg>
     <p class="note" id="pipeNote"></p>
-    <p class="src">Boxes and connections follow the pipeline figure of the paper; the drawings inside the boxes are schematic, and the paper's indirect entity identification, Wikidata enrichment and final two-hop pruning are not shown. The fused masses in the GBF box are computed for the four Figure-1 triples with the formulas of Sections 3 and 4.</p>
+    <p class="src">Boxes and connections follow the pipeline figure of the paper; the drawings inside the boxes are schematic, and the paper's indirect entity identification, Wikidata enrichment and final two-hop pruning are not shown. The fused masses in the GBF box are computed for the four Figure-1 triples with the formulas of Sections 3 and 4 above (paper Section 3.2).</p>
   </div>
 
   <p>Click through the seven steps for the details of each stage. The running example is the claim from Figure 1 of the paper: <i>“A greater proportion of 16–17-year-olds vote in elections in Scotland, Wales and Austria than 18- and 20-year-olds.”</i></p>
@@ -380,6 +380,7 @@
   <p>The frame of discernment is \(\Theta=\{C,R\}\) (Confirmed, Refuted). A triple becomes a basic belief assignment over \(\{C\}\), \(\{R\}\) and \(\Theta\) (ignorance):</p>
   <div class="math-block">\[ m_i(\{C\})=\Big(\tfrac{\max(E_i,0)}{2}\Big)^{2}W_i,\qquad m_i(\{R\})=\Big(\tfrac{\max(-E_i,0)}{2}\Big)^{2}W_i,\qquad m_i(\Theta)=1-m_i(\{C\})-m_i(\{R\}). \]</div>
   <p>Squaring the normalised amplitude makes indirect evidence four times weaker than direct evidence at the same strength. A neutral triple (\(E_i=0\)) puts all its mass on ignorance. It is the identity element of the flat combination: adding it leaves the fused result unchanged. Neutral triples can still take part in an informative compound (Section 5).</p>
+  <p>The paper checks this choice in an ablation (Appendix J): a linear amplitude (L1) performs on par on Gold and Answer, but lowers Docs accuracy and macro-F1 by 2.1 and 3.7 points and PubHealth accuracy by 1.9 points, because it doubles the standalone commit rate on Docs.</p>
 
   <div class="widget narrow" id="massWidget">
     <div class="wtitle">Try it</div>
@@ -400,6 +401,7 @@
   <div class="math-block">\[ s_C=\prod_i\big(m_i(\{C\})+m_i(\Theta)\big),\quad s_R=\prod_i\big(m_i(\{R\})+m_i(\Theta)\big),\quad s_\Theta=\prod_i m_i(\Theta), \]
   \[ K=1-s_C-s_R+s_\Theta,\qquad m(\{C\})=s_C-s_\Theta,\quad m(\{R\})=s_R-s_\Theta,\quad m(\Theta)=s_\Theta+K. \]</div>
   <p>The verdict is \(\hat y=\arg\max\big(m(\{C\}),m(\{R\}),m(\Theta)\big)\). When \(\Theta\) wins, the evidence is either too weak to commit or mutually contradictory, and no tuned threshold is involved. Because it is a single product over all sources, the result does not depend on the order of the triples.</p>
+  <p>Summing signed masses instead has no ignorance channel and needs a tuned threshold to abstain (Appendix K). Without one it is significantly worse than Yager's rule on seven of eight benchmark–metric cells; with a threshold tuned on held-out claims it matches Yager on Docs and PubHealth only by deferring 95–96% of claims.</p>
 
   <div class="widget" id="play">
     <div class="wtitle">Playground</div>
@@ -451,7 +453,7 @@
       <tr><td>Negation by absence</td><td>topic is covered but nothing supports the claim</td><td>0</td><td>\(\kappa\,(1-\max_i m_i(C))\)</td></tr>
     </tbody>
   </table></div>
-  <p class="mono-note">Here \(\mu=\min_i\big(m_i(C)+m_i(R)\big)\), \(a=\sigma\big(2(\sum_i m_i(C)-\tau_a)\big)\), \(\bar r=\tfrac1l\sum_i m_i(R)\), and \(\kappa\) is a proxy for coverage computed from the retrieved subgraph (the normalised count of refuting-polarity triples), with no extra model call; it is not a measure of completeness. In each case \(\tilde m_\varphi(\Theta)=1-\tilde m_\varphi(C)-\tilde m_\varphi(R)\), with the polar terms rescaled if they sum above 1.</p>
+  <p class="mono-note">Here \(\mu=\min_i\big(m_i(C)+m_i(R)\big)\), \(a=\sigma\big(2(\sum_i m_i(C)-\tau_a)\big)\), \(\bar r=\tfrac1l\sum_i m_i(R)\), and \(\kappa\) is a proxy for coverage computed from the retrieved subgraph (the normalised count of refuting-polarity triples), with no extra model call; the paper calls it a coverage estimate. In each case \(\tilde m_\varphi(\Theta)=1-\tilde m_\varphi(C)-\tilde m_\varphi(R)\), with the polar terms rescaled if they sum above 1.</p>
   <p>For every type except chains, the compound's final mass mixes the operator bound with a direct LLM estimate, with a weight that depends on the confidence and on how undecided the bound is, and is then discounted by \(\gamma_\varphi\):</p>
   <div class="math-block">\[ \lambda_\varphi=\gamma_\varphi\,\tilde m_\varphi(\Theta),\qquad m^{\mathrm{raw}}_\varphi(A)=\lambda_\varphi\,m^{\mathrm{LLM}}_\varphi(A)+(1-\lambda_\varphi)\,\tilde m_\varphi(A), \]
   \[ m_\varphi(A)=\gamma_\varphi\,m^{\mathrm{raw}}_\varphi(A),\qquad A\in\{C,R\}. \]</div>
@@ -520,13 +522,13 @@
     <div class="src">Committed accuracy, macro-F1 on committed claims and commit rate (% of claims committed), all from Table 4.</div>
   </div>
 
-  <p>On Gold, Answer and Docs, belief-function aggregation achieves higher committed accuracy than the LLM judge on identical triples, and the hierarchy raises the commit rate on Docs from 32.9% to 55.6% while committed accuracy rises from 55.10 to 70.98. On PubHealth the hierarchy <i>lowers</i> committed accuracy (69.03 → 63.27), which the paper reads as structured aggregation over misleading evidence leading to wrong symbolic commitments.</p>
+  <p>On all four benchmarks, belief-function aggregation achieves higher committed accuracy than the LLM judge on identical triples (committed macro-F1 is also higher on Gold, Answer and Docs and roughly tied on PubHealth), and the hierarchy raises the commit rate on Docs from 32.9% to 55.6% while committed accuracy rises from 55.10 to 70.98. On PubHealth the hierarchy <i>lowers</i> committed accuracy (69.03 → 63.27), which the paper reads as structured aggregation over misleading evidence leading to wrong symbolic commitments.</p>
 
   <h3>Other language models</h3>
   <p>Keeping the GPT-4.1 knowledge graphs fixed, we rerun triple scoring and group identification with two open-weight models. Gains over each model's own no-retrieval baseline transfer to Gemma in accuracy on all four benchmarks (significantly on Answer and PubHealth), but are absent with Llama-3.3-70B, which falls significantly below its baseline on Gold.</p>
 
   <div class="widget" id="xW">
-    <div class="wtitle">Table 5 · cross-LLM results</div>
+    <div class="wtitle">Tables 3 and 5 · cross-LLM results</div>
     <p class="wq">Vanilla-LLM vs H-GBF (full), per model</p>
     <div class="controls">
       <label>Benchmark <span class="seg" id="xBench"></span></label>
@@ -548,7 +550,7 @@
   </ul>
 
   <div class="widget" id="lensW">
-    <div class="wtitle">Tables 2, 3, 7, 9 · evidence quality against outcome</div>
+    <div class="wtitle">Tables 2, 3, 7, 9 · noise level against outcome</div>
     <p class="wq">What does the retrieved evidence look like on each benchmark?</p>
     <div class="controls"><label>Benchmark <span class="seg" id="lensBench"></span></label></div>
     <div class="lens" id="lensCards"></div>
@@ -558,7 +560,7 @@
 
   <h3>Two different ways to be unhelpful</h3>
   <p><b>Misleading evidence (PubHealth).</b> H-GBF slightly improves accuracy over Vanilla-LLM (67.75 against 67.07) but loses macro-F1. Both systems commit polar verdicts, by different routes. Vanilla-LLM can override the face-value polarity of retrieved facts using what it already knows. H-GBF encodes that polarity into the masses and commits by argmax over the fused result. Nearly half of refuted PubHealth claims (49.7%) have a majority of retrieved evidence that supports them, so the fusion commits mass on wrong-signed evidence. Deferral cannot repair this, because it fires only when the fusion abstains.</p>
-  <p><b>Absent signal (Docs).</b> Here the evidence is dominated by neutral triples (91.6% of matched triples), although misleading polar evidence also occurs (33.5% of refuted Docs claims). Deferring to the parametric prior is the right response for the neutral part, and H-GBF (full) defers on the remaining 44.4% of claims. Standalone H-GBF still reaches 70.98% committed accuracy at a 55.6% commit rate, so the hierarchy does find a subset where it can commit with high precision. The full system gains little, because the remaining claims mostly defer to an already strong prior. The paper's reading is that the limitation on Docs is insufficient directional coverage, not low committed precision.</p>
+  <p><b>Absent signal (Docs).</b> Here the evidence is dominated by neutral triples (91.6% of matched triples), although misleading polar evidence also occurs (33.5% of refuted Docs claims). Deferring to the parametric prior is the right response for the neutral part, and H-GBF (full) does so on most claims. Standalone H-GBF still reaches 70.98% committed accuracy at a 55.6% commit rate, so the hierarchy does find a subset where it can commit with high precision. The full system does not gain (−0.48 accuracy), because the remaining claims mostly defer to an already strong prior. The paper's reading is that the limitation on Docs is insufficient directional coverage, not low committed precision.</p>
 
   <div class="widget narrow">
     <div class="wtitle">See it in the playground (illustrative)</div>
@@ -571,16 +573,18 @@
   </div>
 
   <p>The practical reading: the neutral-triple rate and polar coverage are cheap, label-free screens for whether retrieval gives fusion anything to work with, whereas wrong-signed evidence can only be found afterwards on labelled data.</p>
+  <p>The positive side of the same boundary: where the evidence is less noisy, the fusion pays off. On Answer it is the only system significantly more accurate than GPT-4.1 alone, RAG and GraphRAG at once, so cleaning or curating the retrieved evidence before fusion is the most direct way to widen its advantage.</p>
 
   <!-- ============ 8 ============ -->
-  <h2 id="limits"><span class="num">8</span>Limitations the paper states</h2>
+  <h2 id="limits"><span class="num">8</span>Limitations</h2>
+  <p class="mono-note">The first two items are the paper&rsquo;s Limitations section; the others come from its analysis, except the last, which is a note added for this page.</p>
   <ul>
     <li><b>Yager's rule conflates conflict with ignorance.</b> The deployed decision rule cannot tell an absence of evidence from strong contradictory evidence using the root masses alone. Recomputing the pre-redistribution conflict \(K\) per claim shows this is not negligible: on PubHealth it averages 0.21 overall and 0.72 on the disagreement subset (claims with at least two positively and two negatively scored triples), of which 79.6% resolve to abstention. An unnormalised formulation (the third rule in the playground) separates the two states measurably on PubHealth (Cohen's d = 0.42) but not on the other three benchmarks, and no decision rule built on that separation improved macro-F1 within confidence intervals.</li>
     <li><b>The masses are not calibrated.</b> They are built from language-model polarity scores that are not checked against observed reliability, so a mass of 0.8 does not mean the triple supports the claim in 80% of such cases. Calibrating them would need a model trained specifically for triple-level evidential scoring.</li>
     <li><b>Independence is assumed.</b> The product form treats sources as distinct bodies of evidence, which retrieved evidence does not always satisfy. Duplicated triples can inflate support. Cosine discounting and near-duplicate clustering did not help; limiting the number of fused sources with per-polarity root filtering did.</li>
     <li><b>Performance is bounded by the group identifier.</b> The gains transfer to Gemma but not to Llama-3.3-70B, which rarely emits compounds.</li>
     <li><b>The advantage is selective</b> across benchmarks, models and metrics, as the results above show.</li>
-    <li><b>Inspectability is conditional.</b> Explicit arithmetic makes the aggregation traceable, but the extracted facts, their polarity scores and the compound groupings come from an LLM and are not validated by the fusion.</li>
+    <li><b>Inspectability is conditional</b> (note for this page). Explicit arithmetic makes the aggregation traceable, but the extracted facts, their polarity scores and the compound groupings come from an LLM and are not validated by the fusion.</li>
   </ul>
 
   <div class="widget narrow" id="kTable">
@@ -603,11 +607,13 @@
     <ul class="tight" style="margin-bottom:12px">
       <li><b>The symbolic verdict is computed by explicit fusion.</b> The decompositional, graph-based RAG and path-based methods discussed in the paper surface which facts or subgraph support an answer, then hand the combination back to an LLM. Here each retrieved triple becomes a basic belief assignment over {confirmed, refuted, ignorance}, compositional graph operators aggregate them over a hierarchy, and a verdict or abstention rule reads the fused mass. A committed verdict can be traced back to the triples that produced it; in the full system an abstention is resolved by the no-retrieval LLM, so only the symbolic part is computed.</li>
       <li><b>&ldquo;Not enough information&rdquo; falls out of the calculus.</b> Ignorance is an explicit mass that commits to neither side, so the NEI outcome comes from the fusion itself rather than from a tuned confidence threshold, and abstention is a visible state instead of something hidden in a generation step. When the system abstains it defers to the no-retrieval LLM.</li>
-      <li><b>On the same triples, fusion is more accurate on the claims it commits to, while abstaining on the others.</b> With retrieval held fixed and no LLM fallback, committed accuracy is higher than that of the LLM judge, which answers every claim, on Gold, Answer and Docs, and the hierarchy raises the Docs commit rate from 32.9% to 55.6% while committed accuracy rises from 55.10 to 70.98.</li>
-      <li><b>Higher reported accuracy than raw-text RAG and adapted GraphRAG in all four GPT-4.1 settings</b>, and highest accuracy of all methods on Gold, Answer and PubHealth (+0.85, +3.56 and +0.68 points over the no-retrieval baseline). The gains over each model's own no-retrieval baseline transfer to Gemma on all four benchmarks. With paired bootstrap 95% confidence intervals, the gains are significant on Answer (GPT-4.1 accuracy; Gemma accuracy and macro-F1) and on PubHealth (Gemma accuracy).</li>
+      <li><b>On the same triples, fusion is more accurate on the claims it commits to, while abstaining on the others.</b> With retrieval held fixed and no LLM fallback, committed accuracy is higher than that of the LLM judge, which answers every claim, on all four benchmarks, and the hierarchy raises the Docs commit rate from 32.9% to 55.6% while committed accuracy rises from 55.10 to 70.98.</li>
+      <li><b>Higher reported accuracy than raw-text RAG and adapted GraphRAG in all four GPT-4.1 settings</b>, and highest accuracy of all methods on Gold, Answer and PubHealth (+0.85, +3.56 and +0.68 points over the no-retrieval baseline). The gains over each model's own no-retrieval baseline transfer to Gemma in accuracy on all four benchmarks (macro-F1 on Gold and Answer). With paired bootstrap 95% confidence intervals, the gains are significant on Answer (GPT-4.1 accuracy; Gemma accuracy and macro-F1) and on PubHealth (Gemma accuracy).</li>
+      <li><b>Strongest on cleaner evidence and with weaker models.</b> On the less noisy Answer and Gold benchmarks (59&ndash;85% neutral triples), H-GBF (full) beats raw-text RAG by 12&ndash;14 and GraphRAG by 20&ndash;23 accuracy points, and on Answer it is also significantly more accurate than GPT-4.1 alone. The paper reads this as a sign that data curation, which reduces neutral evidence, would widen the advantage. The method gains most where parametric memory is weaker: with Gemma-4-31B-it, whose no-retrieval accuracy is 4&ndash;12 points below that of GPT-4.1, it gains 5.2 accuracy and macro-F1 points on Answer.</li>
       <li><b>A retrieval-binding boundary, with a label-free screen.</b> Symbolic fusion helps when retrieved triples carry directional signal and stops helping when they are mostly neutral or frequently wrong-signed. Neutral-triple rate and polar coverage can be read without labels and show in advance whether the retrieved evidence carries any direction at all; they are a diagnostic, not a guarantee of a gain, and wrong-signed evidence can only be diagnosed afterwards on labelled data.</li>
     </ul>
-    <p class="takeaway">Combining evidence with belief functions makes a fact check auditable and gives abstention a principled home, but it cannot repair evidence that points the wrong way.</p>
+    <p class="takeaway">Combining evidence with belief functions makes a fact check auditable and gives abstention a principled home. It cannot repair evidence that points the wrong way, but on cleaner, less noisy evidence it outperforms every baseline in accuracy, which makes data curation the natural next step.</p>
+    <p>As future work, the paper suggests combining the fusion with agentic methods that use a high ignorance mass \(m(\Theta)\) as a signal to retrieve more evidence or call tools, and commit only once the fused evidence becomes decisive.</p>
   </div>
 
   <h2 id="cite" style="font-size:24px">Cite</h2>
@@ -679,7 +685,7 @@ const steps=[
   d:()=>'<div class="mono" style="color:var(--muted)">claim →</div><div class="mono">(16-17-year-olds, vote_in, Scotland)<br>(16-17-year-olds, vote_in, Wales)<br>(16-17-year-olds, vote_in, Austria)</div><div class="mono" style="color:var(--muted);margin-top:8px">evidence →</div><div class="mono">(turnout, is_higher_than, older_first-time_voters)<br>(16-17-year-olds, exhibit, lower_interest_in_politics)<br>…</div><div class="mono-note" style="margin-top:8px">Triples shown for illustration; the two evidence triples are from Figure 1 of the paper.</div>'},
  {n:'Retrieve',t:'Find the claim-relevant subgraph',
   p:'<p>Entities are matched between claim graph and evidence graph by cosine similarity of text embeddings (Qwen3-Embedding-0.6B, threshold 0.60). Matched entities and their neighbours form a context graph, which is pruned to a connected subgraph by All-Steiner-trees minimisation.</p><p>How much survives depends on the benchmark: matching removes 87–88% of extracted triples on Gold and Docs but only 13% on Answer, whose evidence is written in direct response to the claim.</p><p>Simplified here: the paper also identifies indirect entities, enriches the graph from Wikidata and applies a final two-hop pruning.</p>',
-  d:()=>{const rows=[['Gold','207,342','27,073','86.9%'],['Answer','4,780','4,153','13.1%'],['Docs','686,718','81,040','88.2%'],['PubHealth','75,709','19,364','74.4%']];return '<div class="mono-note" style="margin-bottom:4px">Table 6 (τ = 0.60)</div><table><tr><th>Bench.</th><th>Extracted</th><th>Matched</th><th>Pruned</th></tr>'+rows.map(r=>'<tr><td>'+r.join('</td><td>')+'</td></tr>').join('')+'</table>';}},
+  d:()=>{const rows=[['Gold','207,342','27,073','86.9%'],['Answer','4,780','4,153','13.1%'],['Docs','686,718','81,040','88.2%'],['PubHealth','75,709','19,364','74.4%']];return '<div class="mono-note" style="margin-bottom:4px">Table 7 (τ = 0.60)</div><table><tr><th>Bench.</th><th>Extracted</th><th>Matched</th><th>Pruned</th></tr>'+rows.map(r=>'<tr><td>'+r.join('</td><td>')+'</td></tr>').join('')+'</table>';}},
  {n:'Score',t:'Score each triple against the claim',
   p:'<p>Each matched triple gets a polarity <b>E</b> from −2 to +2 and a strength <b>W</b> from 0 to 1. Neutral triples (E = 0) are kept: each puts all its mass on ignorance and leaves flat fusion unchanged, but it can still take part in a compound.</p>',
   d:()=>'<table><tr><th>Triple</th><th>E</th><th>W</th></tr>'+EX.map(r=>'<tr><td class="mono">'+r[0]+'</td><td>'+(r[1]>0?'+':'')+r[1]+'</td><td>'+r[2].toFixed(2)+'</td></tr>').join('')+'</table><div class="mono-note" style="margin-top:6px">E and W as in Figure 1 of the paper.</div>'},
@@ -892,7 +898,7 @@ const T4={
 // Table 5: model -> bench -> [vanillaAcc,vanillaF1,hAcc,hF1]
 const T11={
  'GPT-4.1':{Gold:[68.03,53.84,68.88,51.06],Answer:[72.17,54.22,75.73,55.90],Docs:[70.22,52.69,69.74,52.14],PubHealth:[67.07,56.45,67.75,54.03]},
- 'Gemma-4-31B':{Gold:[64.46,48.99,66.67,49.81],Answer:[66.58,50.87,71.79,56.04],Docs:[64.55,49.08,64.84,48.72],PubHealth:[55.32,47.83,57.63,45.50]},
+ 'Gemma-4-31B-it':{Gold:[64.46,48.99,66.67,49.81],Answer:[66.58,50.87,71.79,56.04],Docs:[64.55,49.08,64.84,48.72],PubHealth:[55.32,47.83,57.63,45.50]},
  'Llama-3.3-70B':{Gold:[67.60,51.93,64.27,48.86],Answer:[69.17,54.32,70.08,53.71],Docs:[67.03,52.26,66.83,52.24],PubHealth:[62.51,49.19,61.81,46.22]}
 };
 // Tables 2, 7, 9
@@ -955,7 +961,7 @@ let lB='Answer';
 const NARR={
  Gold:'The densest, noisiest benchmark after Docs: 85.1% of matched triples are neutral. H-GBF (full) has the best accuracy but loses macro-F1 to deferral and class imbalance. Root filtering (k = 1) improves macro-F1 by 0.70.',
  Answer:'The easiest case for fusion. Evidence is written in response to the claim, so only 59.1% of triples are neutral and few claims are misleading (18.1% of REJ). Fusion gains the most here, in accuracy and in macro-F1. Mean conflict K is only 0.03.',
- Docs:'Evidence is mostly neutral: 91.6% of matched triples are neutral, though 33.5% of refuted claims still carry misleading majority polarity. Deferring to the prior is the right response for the neutral part, and the full system defers on the 44.4% of claims where fusion abstains. Standalone H-GBF still commits at 70.98% accuracy on 55.6% of claims, but few claims remain for it to improve.',
+ Docs:'Evidence is mostly neutral: 91.6% of matched triples are neutral, though 33.5% of refuted claims still carry misleading majority polarity. Deferring to the prior is the right response for the neutral part, and the full system defers on most claims. Standalone H-GBF still commits at 70.98% accuracy on 55.6% of claims, but few claims remain for it to improve.',
  PubHealth:'Polar evidence is often wrong-signed: for 49.7% of refuted claims the majority of retrieved evidence supports them. Conflict is also highest here (mean K 0.21). The fusion commits mass on misleading evidence, and deferral fires only when the fusion abstains.'
 };
 function updLens(){

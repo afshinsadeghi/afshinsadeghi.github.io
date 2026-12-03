@@ -229,8 +229,8 @@ b,strong{font-weight:600; color:var(--ink-strong)}
 .eg-sup,.eg-ref{transform-box:view-box}
 .eg-sup{transform-origin:10px 0; animation:eg-sup 10s ease-in-out infinite}
 .eg-ref{transform-origin:250px 0; animation:eg-ref 10s ease-in-out infinite}
-@keyframes eg-sup{0%,10%{transform:scaleX(0)} 30%,46%{transform:scaleX(.78)} 50%,60%{transform:scaleX(0)} 80%,96%{transform:scaleX(.05)} 100%{transform:scaleX(0)}}
-@keyframes eg-ref{0%,10%{transform:scaleX(0)} 30%,46%{transform:scaleX(.05)} 50%,60%{transform:scaleX(0)} 80%,96%{transform:scaleX(.07)} 100%{transform:scaleX(0)}}
+@keyframes eg-sup{0%,10%{transform:scaleX(0)} 30%,46%{transform:scaleX(.74)} 50%,60%{transform:scaleX(0)} 80%,96%{transform:scaleX(0)} 100%{transform:scaleX(0)}}
+@keyframes eg-ref{0%,10%{transform:scaleX(0)} 30%,46%{transform:scaleX(0)} 50%,60%{transform:scaleX(0)} 80%,96%{transform:scaleX(.15)} 100%{transform:scaleX(0)}}
 .eg-v1{animation:eg-v1 10s linear infinite}
 .eg-v2{animation:eg-v2 10s linear infinite}
 @keyframes eg-v1{0%,30%{opacity:0} 34%,46%{opacity:1} 50%,100%{opacity:0}}
@@ -263,7 +263,7 @@ b,strong{font-weight:600; color:var(--ink-strong)}
 @media (prefers-reduced-motion:reduce){
   .hl-arrow,.hl-m1,.hl-m2,.hl-carry,.hl-lab1,.hl-lab2{animation:none}
   .eg-g1,.eg-g2,.eg-sup,.eg-ref,.eg-v1,.eg-v2,.eg-b,.eg-t,.eg-tag,.eg-c,.eg-gain{animation:none}
-  .eg-g2,.eg-v2{opacity:0} .eg-sup{transform:scaleX(.78)} .eg-ref{transform:scaleX(.05)}
+  .eg-g2,.eg-v2{opacity:0} .eg-sup{transform:scaleX(.74)} .eg-ref{transform:scaleX(0)}
   .hl-arrow{transform:rotate(-40deg)} .hl-m1{transform:scaleX(.8)} .hl-m2{transform:scaleX(.75)}
   .hl-carry{transform:translate(140px,0) rotate(-29deg)} .hl-lab1{opacity:1} .hl-lab2{opacity:0}
 }
