@@ -15,6 +15,8 @@
 <meta name="citation_author" content="Mock, Michael">
 <meta name="citation_conference_title" content="Findings of the Association for Computational Linguistics: EACL 2027">
 <meta name="citation_publication_date" content="2027">
+<meta name="citation_arxiv_id" content="2612.06456">
+<meta name="citation_pdf_url" content="https://arxiv.org/pdf/2612.06456">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Source+Sans+3:ital,wght@0,300..700;1,300..700&display=swap">
@@ -173,7 +175,7 @@
     <div class="standfirst">
       <p class="lab">In easy words</p>
       <p>A fact checker built on an LLM is a black box: you hand it the evidence, it hands back &ldquo;true&rdquo; or &ldquo;false&rdquo;, and you cannot see how any single fact counted. We replace that step with arithmetic. Each retrieved fact becomes a small piece of evidence <b>for</b> or <b>against</b> the claim on a graph, the pieces are combined with a <b>graph belief function based on Dempster&ndash;Shafer theory</b>, and when ignorance ends up with the largest share, the symbolic layer says &ldquo;not enough information&rdquo; and the full system asks the plain LLM instead of guessing.</p>
-      <p>On the claim-focused Answer benchmark, where the evidence is a short passage written for the claim, the reported accuracy is higher than GPT-4.1 on its own, retrieval (RAG) and GraphRAG. On noisy or misleading evidence the outcome depends on the model: with Gemma the accuracy is numerically higher on every benchmark (significantly on Answer and PubHealth), while with GPT-4.1 and Llama there is little or no advantage, and by some metrics it is worse, clearly so for Llama on Gold. Two label-free statistics of the retrieved evidence show in advance whether it carries any direction at all, though not whether that direction is right.</p>
+      <p>With GPT-4.1, the full system is <b>more accurate than retrieval (RAG) and GraphRAG on all four benchmarks</b>. Against GPT-4.1 on its own, which uses no retrieval, the result depends on the evidence: on the claim-focused Answer benchmark, where the evidence is a short passage written for the claim, the reported accuracy is also significantly higher. On noisy or misleading evidence the outcome depends on the model: with Gemma the accuracy is numerically higher on every benchmark (significantly on Answer and PubHealth), while with GPT-4.1 and Llama there is little or no advantage, and by some metrics it is worse, clearly so for Llama on Gold. Two label-free statistics of the retrieved evidence show in advance whether it carries any direction at all, though not whether that direction is right.</p>
     </div>
   </div>
 </header>
@@ -300,8 +302,9 @@
   </div>
   <div class="badges">
     <span class="badge venue">EACL 2027 (Findings)</span>
-    <!-- Camera-ready PDF badge, add when available:
-    <a class="badge" href="../../papers/evidential-graph-reasoning.pdf">PDF</a> -->
+    <a class="badge" href="https://arxiv.org/abs/2612.06456">arXiv 2612.06456</a>
+    <a class="badge" href="https://arxiv.org/pdf/2612.06456">PDF</a>
+    <a class="badge" href="https://huggingface.co/papers/2612.06456">Paper (Hugging Face)</a>
     <a class="badge" href="https://github.com/afshinsadeghi/gbf-evidential-graph-reasoning">Code (GitHub)</a>
     <a class="badge" href="https://huggingface.co/datasets/afshinsadeghi/evidential-graph-reasoning-kgs">Data (Hugging Face)</a>
     <a class="badge" href="../../index.html#publications">All publications</a>
@@ -633,8 +636,11 @@
   booktitle = {Findings of the Association for Computational
                Linguistics: EACL 2027},
   year      = {2027},
+  eprint    = {2612.06456},
+  archivePrefix = {arXiv},
+  url       = {https://arxiv.org/abs/2612.06456},
 }</div>
-  <p class="mono-note">All numbers on this page are taken from the camera-ready paper (tables referenced in each figure caption). Code: <a href="https://github.com/afshinsadeghi/gbf-evidential-graph-reasoning">GitHub</a> &middot; extracted knowledge graphs and run outputs: <a href="https://huggingface.co/datasets/afshinsadeghi/evidential-graph-reasoning-kgs">Hugging Face</a>. Scenarios labelled illustrative are toy examples written for this page.</p>
+  <p class="mono-note">All numbers on this page are taken from the camera-ready paper (tables referenced in each figure caption). Paper: <a href="https://arxiv.org/abs/2612.06456">arXiv</a> &middot; <a href="https://huggingface.co/papers/2612.06456">Hugging Face</a>. Code: <a href="https://github.com/afshinsadeghi/gbf-evidential-graph-reasoning">GitHub</a> &middot; extracted knowledge graphs and run outputs: <a href="https://huggingface.co/datasets/afshinsadeghi/evidential-graph-reasoning-kgs">Hugging Face</a>. Scenarios labelled illustrative are toy examples written for this page.</p>
 
 </article>
 </main>
